@@ -25,4 +25,25 @@ class Danisan:
     def ad_soyad(self, yeni_deger):
         if len(yeni_deger)  < 3:
             raise ValueError("Ad soyad en az 3 karakter olmali")
-        self.__ad_soyad = yeni_deger    
+        self.__ad_soyad = yeni_deger
+
+
+class Egzersiz:
+    def __init__(self, id, danisan_id, tarih, egzersiz_adi):
+        self.id = id
+        self.danisan_id = danisan_id
+        self.tarih = tarih
+        self.egzersiz_adi = egzersiz_adi
+
+    @property
+    def egzersiz_adi(self):
+        return self.__egzersiz_adi
+
+    @egzersiz_adi.setter
+    def egzersiz_adi(self, yeni_deger):
+        if yeni_deger.strip() == "":
+            raise ValueError("Egzersiz adi bos olamaz")
+        self.__egzersiz_adi = yeni_deger
+
+    def hacim_hesapla(self):
+        return 0
