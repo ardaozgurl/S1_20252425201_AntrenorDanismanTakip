@@ -47,3 +47,26 @@ class Egzersiz:
 
     def hacim_hesapla(self):
         return 0
+
+
+class AgirlikEgzersizi(Egzersiz):
+
+    def __init__(self, id, danisan_id, tarih, egzersiz_adi, set_sayisi, tekrar, kilo):
+        super().__init__(id, danisan_id, tarih, egzersiz_adi)
+        self.set_sayisi = set_sayisi
+        self.tekrar = tekrar
+        self.kilo = kilo
+
+    def hacim_hesapla(self):
+        return self.set_sayisi * self.tekrar * self.kilo
+
+
+class KardiyoEgzersizi(Egzersiz):
+
+    def __init__(self, id, danisan_id, tarih, egzersiz_adi, sure_dakika, mesafe_km):
+        super().__init__(id, danisan_id, tarih, egzersiz_adi)
+        self.sure_dakika = sure_dakika
+        self.mesafe_km = mesafe_km
+
+    def hacim_hesapla(self):
+        return self.sure_dakika * self.mesafe_km
