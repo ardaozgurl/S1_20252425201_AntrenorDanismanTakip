@@ -1,0 +1,28 @@
+class Danisan:
+
+    def __init__(self, id, ad_soyad, yas, telefon, hedef):
+        self.id = id
+        self.ad_soyad = ad_soyad
+        self.yas = yas
+        self.telefon = telefon
+        self.hedef = hedef
+
+    @property
+    def yas(self):
+        return self.__yas
+
+    @yas.setter
+    def yas(self, yeni_deger):
+        if yeni_deger < 10 or yeni_deger > 100:
+            raise ValueError("Yas 10 ile 100 arasinda olmali")
+        self.__yas = yeni_deger
+
+    @property
+    def ad_soyad(self):
+        return self.__ad_soyad
+
+    @ad_soyad.setter
+    def ad_soyad(self, yeni_deger):
+        if len(yeni_deger)  < 3:
+            raise ValueError("Ad soyad en az 3 karakter olmali")
+        self.__ad_soyad = yeni_deger    
