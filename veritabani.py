@@ -34,3 +34,25 @@ class VeriTabani:
         )
         """)
         self.baglanti.commit()
+
+   def danisan_ekle(self, danisan):
+        self.imlec.execute(
+                "INSERT INTO danisanlar (ad_soyad, yas, telefon, hedef) VALUES (?, ?, ?, ?)",
+                (danisan.ad_soyad, danisan.yas, danisan.telefon, danisan.hedef)
+            )
+        self.baglanti.commit()
+
+   def danisanlari_getir(self):
+        self.imlec.execute("SELECT * FROM danisanlar ORDER BY ad_soyad")
+        return self.imlec.fetchall()
+
+   def danisan_guncelle(self, danisan):
+       self.imlec.execute(
+           "UPDATE danisanlar SET ad_soyad = ?, yas = ?, telefon = ?, hedef = ? WHERE id = ?",
+           (danisan.ad_soyad, danisan.yas, danisan.telefon, danisan.hedef, danisan.id)
+       )
+       self.baglanti.commit()
+
+   def danisan_sil(self, danisan_id):
+       self.imlec.execute("DELETE FROM danisanlar WHERE id = ?", (danisan_id,))
+       self.baglanti.commit()
