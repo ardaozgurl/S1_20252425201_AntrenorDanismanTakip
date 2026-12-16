@@ -1,4 +1,5 @@
 import sqlite3
+from modeller import AgirlikEgzersizi
 
 
 class VeriTabani:
@@ -55,4 +56,38 @@ class VeriTabani:
 
    def danisan_sil(self, danisan_id):
        self.imlec.execute("DELETE FROM danisanlar WHERE id = ?", (danisan_id,))
+       self.baglanti.commit()
+
+   def antrenman_ekle(self, egzersiz):
+       if isinstance(egzersiz, AgirlikEgzersizi):
+           self.imlec.execute(
+               "INSERT INTO antrenmanlar (danisan_id, tarih, egzersiz_adi, tur, set_sayisi, tekrar, kilo, sure_dakika, mesafe_km) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+               (egzersiz.danisan_id, egzersiz.tarih, egzersiz.egzersiz_adi, "agirlik", egzersiz.set_sayisi, egzersiz.tekrar, egzersiz.kilo, None, None)
+           )
+       else:
+           self.imlec.execute(
+               "INSERT INTO antrenmanlar (danisan_id, tarih, egzersiz_adi, tur, set_sayisi, tekrar, kilo, sure_dakika, mesafe_km) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+               (egzersiz.danisan_id, egzersiz.tarih, egzersiz.egzersiz_adi, "kardiyo", None, None, None, egzersiz.sure_dakika, egzersiz.mesafe_km)
+           )
+       self.baglanti.commit()
+
+   def antrenmanlari_getir(self, danisan_id):
+       self.imlec.execute("SELECT * FROM antrenmanlar WHERE danisan_id = ? ORDER BY tarih", (danisan_id,))
+       return self.imlec.fetchall()
+
+   def antrenman_sil(self, antrenman_id):
+       self.imlec.execute("DELETE FROM antrenmanlar WHERE id = ?", (antrenman_id,))
+       self.baglanti.commit()
+
+   def antrenman_guncelle(self, egzersiz):
+       if isinstance(egzersiz, AgirlikEgzersizi):
+           self.imlec.execute(
+               "UPDATE antrenmanlar SET danisan_id = ?, tarih = ?, egzersiz_adi = ?, tur = ?, set_sayisi = ?, tekrar = ?, kilo = ?, sure_dakika = ?, mesafe_km = ? WHERE id = ?",
+               (egzersiz.danisan_id, egzersiz.tarih, egzersiz.egzersiz_adi, "agirlik", egzersiz.set_sayisi, egzersiz.tekrar, egzersiz.kilo, None, None, egzersiz.id)
+           )
+       else:
+           self.imlec.execute(
+               "UPDATE antrenmanlar SET danisan_id = ?, tarih = ?, egzersiz_adi = ?, tur = ?, set_sayisi = ?, tekrar = ?, kilo = ?, sure_dakika = ?, mesafe_km = ? WHERE id = ?",
+               (egzersiz.danisan_id, egzersiz.tarih, egzersiz.egzersiz_adi, "kardiyo", None, None, None, egzersiz.sure_dakika, egzersiz.mesafe_km, egzersiz.id)
+           )
        self.baglanti.commit()
