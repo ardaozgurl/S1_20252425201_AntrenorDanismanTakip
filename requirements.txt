@@ -1,0 +1,2 @@
+# Bu projede harici kütüphane kullanılmamıştır.
+# tkinter ve sqlite3 Python ile birlikte hazır gelir, ayrıca kurulum gerekmez.
